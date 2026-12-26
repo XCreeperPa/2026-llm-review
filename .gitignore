@@ -1,0 +1,14 @@
+# 排除包含私人信息与草稿历史的文件
+原始材料年表（截至12月17日）.md
+archive/
+2026是神存在的时间（B站导入用）.md
+
+# 临时文件与系统文件
+work/test*.html
+work/phone.html
+work/testchrome/
+work/testedge/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
