@@ -276,6 +276,15 @@ def main():
     out_full_html = PROJ / '2026是神存在的时间（完整版）.html'
     out_full_html.write_text(full_html, encoding='utf-8')
 
+    # GitHub Pages clean entrypoints (index.html = complete edition, annotated.html = annotated edition)
+    pages_full = full_html.replace(
+        '<a href="#time">4. 神的一分钟与神的一亿年</a></nav>',
+        '<a href="#time">4. 神的一分钟与神的一亿年</a><a href="annotated.html">注. 切换注释版</a></nav>',
+        1,
+    )
+    out_index = PROJ / 'index.html'
+    out_index.write_text(pages_full, encoding='utf-8')
+
     # 2. Complete Markdown
     full_md = export_markdown(full_html, pure_text=False)
     assert full_md.count('<svg ') == 2 and full_md.count('## ') == 5 and 'base64' not in full_md
@@ -296,6 +305,14 @@ def main():
     out_anno_html = PROJ / '2026是神存在的时间（注释版）.html'
     out_anno_html.write_text(anno_html, encoding='utf-8')
 
+    pages_anno = anno_html.replace(
+        '<a href="#notes">注. 全部注释</a></nav>',
+        '<a href="#notes">注. 全部注释</a><a href="./">返回正文版</a></nav>',
+        1,
+    )
+    out_pages_anno = PROJ / 'annotated.html'
+    out_pages_anno.write_text(pages_anno, encoding='utf-8')
+
     # 5. Annotated Markdown (with media) & Pure-text Annotated Markdown
     anno_md = build_annotated_md(full_md, notes)
     out_anno_md = PROJ / '2026是神存在的时间（注释版）.md'
@@ -306,8 +323,8 @@ def main():
     out_anno_pure_md = PROJ / '2026是神存在的时间（纯文本注释版）.md'
     out_anno_pure_md.write_text(anno_pure_md, encoding='utf-8')
 
-    print('Built ALL 6 synchronized versions from single source work/chapters.html + work/annotations.json:')
-    for p in [out_full_html, out_full_md, out_pure_md, out_anno_html, out_anno_md, out_anno_pure_md]:
+    print('Built ALL synchronized versions from single source work/chapters.html + work/annotations.json:')
+    for p in [out_full_html, out_index, out_full_md, out_pure_md, out_anno_html, out_pages_anno, out_anno_md, out_anno_pure_md]:
         print(f'  {p.name:<38} {p.stat().st_size:>10} B')
 
 
